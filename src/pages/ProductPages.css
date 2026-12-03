@@ -121,6 +121,7 @@
     .catalog-banner-slide[data-slide-id="banner-descuento"] img { object-position: 88% center; }
     .catalog-banner-slide[data-slide-id="banner-foco"] img { object-position: 65% center; }
     .catalog-banner-mobile-title { position: absolute; z-index: 2; top: 16px; left: 14px; display: block; max-width: min(78%, 320px); padding: 10px 12px; border: 1px solid rgba(255, 255, 255, .28); border-radius: 8px; background: rgba(20, 23, 21, .76); color: #fff; font-family: var(--font-heading); font-size: clamp(1.2rem, 5.4vw, 1.8rem); font-weight: 800; letter-spacing: -.035em; line-height: 1.05; text-wrap: balance; text-shadow: 0 2px 8px rgba(0, 0, 0, .35); backdrop-filter: blur(5px); }
+    .catalog-banner-image-cta, .catalog-banner-promo-hint { display: none; }
     .catalog-banner-arrow { width: 36px; height: 36px; font-size: 0.78rem; }
     .catalog-banner-promo-hint { bottom: 12px; right: 50%; transform: translateX(50%); font-size: 0.68rem; white-space: nowrap; }
     .catalog-banner-slide-link:hover .catalog-banner-promo-hint, .catalog-banner-slide-link:focus-visible .catalog-banner-promo-hint { transform: translateX(50%) translateY(-2px); }
