@@ -559,6 +559,7 @@
     max-width: 1200px;
     box-sizing: border-box;
     grid-template-columns: 1.05fr .95fr;
+    grid-template-areas: "copy media";
     align-items: center;
     gap: clamp(40px, 4vw, 56px);
     margin: 74px auto 8px;
@@ -577,6 +578,7 @@
 }
 
 .home-tile-feature-media {
+    grid-area: media;
     width: 100%;
     min-width: 0;
     justify-self: end;
@@ -663,6 +665,7 @@
 }
 
 .home-tile-feature-copy {
+    grid-area: copy;
     min-width: 0;
     padding: 10px 0;
     opacity: 0;
@@ -1354,6 +1357,7 @@
     display: grid;
     min-height: 100vh;
     grid-template-columns: minmax(0, 1.15fr) minmax(270px, .85fr);
+    grid-template-areas: "copy video";
     align-items: center;
     gap: clamp(32px, 5vw, 72px);
     padding: 60px max(7vw, calc((100vw - 1240px) / 2));
@@ -1375,7 +1379,7 @@
     pointer-events: none;
 }
 
-.home-liquidation-copy { position: relative; z-index: 1; max-width: 680px; opacity: 0; transform: translateX(-42px); mask-image: linear-gradient(to right, #000 90%, transparent 100%); mask-size: 0% 100%; mask-repeat: no-repeat; -webkit-mask-image: linear-gradient(to right, #000 90%, transparent 100%); -webkit-mask-size: 0% 100%; -webkit-mask-repeat: no-repeat; transition: opacity 1.15s ease, transform 1.35s cubic-bezier(.2,.7,.2,1), mask-size 1.5s cubic-bezier(.2,.7,.2,1), -webkit-mask-size 1.5s cubic-bezier(.2,.7,.2,1); }
+.home-liquidation-copy { grid-area: copy; position: relative; z-index: 1; max-width: 680px; opacity: 0; transform: translateX(-42px); mask-image: linear-gradient(to right, #000 90%, transparent 100%); mask-size: 0% 100%; mask-repeat: no-repeat; -webkit-mask-image: linear-gradient(to right, #000 90%, transparent 100%); -webkit-mask-size: 0% 100%; -webkit-mask-repeat: no-repeat; transition: opacity 1.15s ease, transform 1.35s cubic-bezier(.2,.7,.2,1), mask-size 1.5s cubic-bezier(.2,.7,.2,1), -webkit-mask-size 1.5s cubic-bezier(.2,.7,.2,1); }
 .home-liquidation-kicker { color: #282b25; font-family: var(--font-heading); font-size: .7rem; font-weight: 800; letter-spacing: .15em; text-transform: uppercase; }
 .home-liquidation h2 { max-width: 680px; margin: 14px 0 17px; color: #fff; font-family: var(--font-heading); font-size: clamp(3rem, 5.8vw, 5.4rem); font-weight: 800; letter-spacing: -.065em; line-height: .96; text-wrap: balance; text-shadow: 0 2px 12px rgba(83, 34, 9, .22); animation: home-liquidation-title-flash 1.8s steps(1, end) infinite; }
 .home-liquidation h2 span { display: block; }
@@ -1388,7 +1392,7 @@
 .home-liquidation-call { background: #111; color: #fff; }
 .home-liquidation-call:hover { background: #292929; color: #fff; }
 .home-liquidation-cta:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
-.home-liquidation-video { position: relative; z-index: 1; width: min(100%, 320px); justify-self: center; overflow: hidden; aspect-ratio: 9 / 16; border: 1px solid rgba(255, 255, 255, .5); border-radius: 14px; background: #101210; box-shadow: 0 18px 36px rgba(48, 22, 9, .28); transform: translateX(-25vw); transition: transform 1.75s cubic-bezier(.2,.7,.2,1); }
+.home-liquidation-video { grid-area: video; position: relative; z-index: 1; width: min(100%, 320px); justify-self: center; overflow: hidden; aspect-ratio: 9 / 16; border: 1px solid rgba(255, 255, 255, .5); border-radius: 14px; background: #101210; box-shadow: 0 18px 36px rgba(48, 22, 9, .28); transform: translateX(-25vw); transition: transform 1.75s cubic-bezier(.2,.7,.2,1); }
 .home-liquidation.is-entered .home-liquidation-copy { opacity: 1; transform: translateX(0); mask-size: 110% 100%; -webkit-mask-size: 110% 100%; }
 .home-liquidation.is-entered .home-liquidation-video { transform: translateX(0); }
 .home-liquidation-video iframe { display: block; width: 100%; height: 100%; border: 0; }
@@ -1533,14 +1537,24 @@
 
 @media (max-width: 800px) {
     .home-liquidation { min-height: 0; }
-    .home-liquidation-stage { position: relative; display: grid; min-height: 0; grid-template-columns: 1fr; gap: 28px; padding: 48px 24px; }
+    .home-liquidation-stage { position: relative; display: grid; min-height: 0; grid-template-columns: minmax(0, 1fr); grid-template-areas: "video" "copy"; gap: 30px; padding: 48px 24px; }
     .home-liquidation-copy { opacity: 1; transform: none; mask-size: 110% 100%; -webkit-mask-size: 110% 100%; }
     .home-liquidation-video { transform: none; }
+    .home-feature-socials { display: none; }
 
     .store-hero {
-        min-height: 700px;
+        min-height: clamp(560px, 80svh, 700px);
         padding: 112px 24px 110px;
     }
+
+    /* En móvil se muestra la imagen del póster para evitar reproducir el video de fondo y reducir consumo de datos. */
+    .store-hero {
+        background-image: url('/images/proyectos/cubierta-residencial-terracota.jpg');
+        background-position: center;
+        background-size: cover;
+    }
+
+    .store-hero-video { display: none; }
 
     .store-hero-content {
         padding: 36px 0 30px;
@@ -1627,6 +1641,7 @@
 
     .home-tile-feature {
         grid-template-columns: 1fr;
+        grid-template-areas: "media" "copy";
         gap: 25px;
         padding: 42px 20px;
     }
@@ -1674,7 +1689,7 @@
 
 @media (max-width: 560px) {
     .store-hero {
-        min-height: 620px;
+        min-height: clamp(520px, 76svh, 620px);
         padding: 96px 20px 84px;
     }
 
@@ -1793,13 +1808,14 @@
     .store-category-arrow-prev { left: -18px; }
     .store-category-arrow-next { right: -18px; }
     .store-category-arrow {
-        width: 42px;
+        width: 44px;
         height: 48px;
         font-size: 1.5rem;
     }
 
     .home-tile-feature {
         grid-template-columns: 1fr;
+        grid-template-areas: "media" "copy";
         gap: 22px;
         margin: 50px 0 0;
         padding: 36px 20px;
@@ -1811,8 +1827,6 @@
     .home-tile-feature-cta { width: 100%; box-sizing: border-box; }
     .home-tile-feature-media { width: min(100%, 340px); }
     .home-tile-feature-video { width: min(100%, 320px); }
-    .home-feature-socials { gap: 10px; }
-    .home-feature-socials a { width: 38px; height: 38px; font-size: 1.05rem; }
 
     .store-collection-card {
         grid-column: auto;
@@ -1837,17 +1851,11 @@
         font-size: 2.3rem;
     }
 
-    .home-liquidation {
-        grid-template-columns: 1fr;
-        gap: 34px;
-        padding: 48px 24px;
-    }
-
     .home-liquidation-video {
         width: min(100%, 310px);
     }
 
-    .home-liquidation { gap: 28px; padding: 40px 20px; }
+    .home-liquidation-stage { gap: 24px; padding: 40px 20px; }
     .home-liquidation h2 { font-size: clamp(2.8rem, 13vw, 4.2rem); }
     .home-liquidation-actions { align-items: stretch; flex-direction: column; }
     .home-liquidation-cta { width: 100%; box-sizing: border-box; }
@@ -1860,6 +1868,7 @@
 
     .distributor-card { padding: 22px 18px; }
     .distributor-form { grid-template-columns: 1fr; }
+    .distributor-form input:not([type="checkbox"]), .distributor-form select, .distributor-form textarea { font-size: 16px; }
     .distributor-products, .distributor-message, .distributor-form > button { grid-column: auto; }
     .distributor-products { grid-template-columns: 1fr; }
 }
