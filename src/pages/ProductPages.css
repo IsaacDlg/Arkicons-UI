@@ -12,6 +12,7 @@
 .catalog-banner-track { display: flex; width: 100%; height: 100%; transition: transform 0.55s cubic-bezier(0.25, 1, 0.5, 1); will-change: transform; }
 .catalog-banner-slide { flex: 0 0 100%; width: 100%; height: 100%; min-width: 0; position: relative; }
 .catalog-banner-slide-link { position: relative; display: block; width: 100%; height: 100%; min-width: 0; text-decoration: none; color: inherit; overflow: hidden; }
+.catalog-banner-mobile-title { display: none; }
 .catalog-banner-slide-btn { padding: 0; border: 0; background: #141715; cursor: pointer; font: inherit; text-align: left; }
 .catalog-banner-slide-link:focus-visible { outline: 3px solid #f26a21; outline-offset: -3px; }
 .catalog-banner-picture { display: block; width: 100%; height: 100%; min-width: 0; overflow: hidden; }
@@ -105,7 +106,7 @@
 }
 
 @media (max-width: 640px) {
-    .catalog-banner-carousel { height: clamp(250px, 72vw, 340px); aspect-ratio: auto; }
+    .catalog-banner-carousel { height: clamp(320px, 96vw, 420px); aspect-ratio: auto; }
     .catalog-search-wrap { margin: 8px auto 10px; padding: 0 12px; }
     .catalog-search-row { gap: 8px; }
     .catalog-search-logo { flex-basis: 34px; width: 34px; height: 34px; }
@@ -115,10 +116,11 @@
     .catalog-search-result { grid-template-columns: 48px minmax(0, 1fr) auto; gap: 10px; padding: 9px 10px; }
     .catalog-search-result img { width: 48px; height: 42px; }
     .catalog-banner-slide img { max-height: none; object-fit: cover; background: #20241f; }
-    .catalog-banner-slide[data-slide-id="banner-teja"] img { object-position: 65% center; }
-    .catalog-banner-slide[data-slide-id="banner-wpc"] img { object-position: 52% center; }
-    .catalog-banner-slide[data-slide-id="banner-descuento"] img { object-position: 30% center; }
-    .catalog-banner-slide[data-slide-id="banner-foco"] img { object-position: 55% center; }
+    .catalog-banner-slide[data-slide-id="banner-teja"] img { object-position: 86% center; }
+    .catalog-banner-slide[data-slide-id="banner-wpc"] img { object-position: 90% center; }
+    .catalog-banner-slide[data-slide-id="banner-descuento"] img { object-position: 88% center; }
+    .catalog-banner-slide[data-slide-id="banner-foco"] img { object-position: 65% center; }
+    .catalog-banner-mobile-title { position: absolute; z-index: 2; top: 16px; left: 14px; display: block; max-width: min(78%, 320px); padding: 10px 12px; border: 1px solid rgba(255, 255, 255, .28); border-radius: 8px; background: rgba(20, 23, 21, .76); color: #fff; font-family: var(--font-heading); font-size: clamp(1.2rem, 5.4vw, 1.8rem); font-weight: 800; letter-spacing: -.035em; line-height: 1.05; text-wrap: balance; text-shadow: 0 2px 8px rgba(0, 0, 0, .35); backdrop-filter: blur(5px); }
     .catalog-banner-arrow { width: 36px; height: 36px; font-size: 0.78rem; }
     .catalog-banner-promo-hint { bottom: 12px; right: 50%; transform: translateX(50%); font-size: 0.68rem; white-space: nowrap; }
     .catalog-banner-slide-link:hover .catalog-banner-promo-hint, .catalog-banner-slide-link:focus-visible .catalog-banner-promo-hint { transform: translateX(50%) translateY(-2px); }

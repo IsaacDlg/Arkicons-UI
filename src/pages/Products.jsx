@@ -234,6 +234,7 @@ const heroBannerSlides = [
         imageHeight: 1152,
         desktopImage: '/images/publicidad/portada-teja.jpg',
         mobileImage: '/images/publicidad/portada-teja.jpg',
+        mobileTitle: 'Teja española PVC',
         alt: 'Teja española PVC terracota en primer plano con una vivienda Arkicons al fondo',
         ctaLabel: 'Ver catálogo de tejas',
         ariaLabel: 'Ver catálogo de tejas Arkicons',
@@ -247,6 +248,7 @@ const heroBannerSlides = [
         imageHeight: 1152,
         desktopImage: '/images/publicidad/paneles-portada.jpg',
         mobileImage: '/images/publicidad/paneles-portada.jpg',
+        mobileTitle: 'Paneles WPC para tus espacios',
         alt: 'Paneles WPC Arkicons ranurados en varios acabados instalados en un interior moderno',
         ctaLabel: 'Ver catálogo de paneles',
         ariaLabel: 'Ver catálogo de paneles Arkicons',
@@ -260,6 +262,7 @@ const heroBannerSlides = [
         imageHeight: 1152,
         desktopImage: '/images/publicidad/10-descuento-portada.jpg',
         mobileImage: '/images/publicidad/10-descuento-portada.jpg',
+        mobileTitle: '10% de descuento en tu primera compra',
         alt: 'Promoción Arkicons del 10% de descuento en la primera compra con tejas y acabados para interiores',
         ctaLabel: 'Cotiza ya por WhatsApp',
         ariaLabel: 'Cotizar por WhatsApp y consultar el descuento de primera compra',
@@ -273,6 +276,7 @@ const heroBannerSlides = [
         imageHeight: 1152,
         desktopImage: '/images/publicidad/foco-portada.jpg',
         mobileImage: '/images/publicidad/foco-portada.jpg',
+        mobileTitle: 'Foco recargable de 40 W',
         alt: 'Promoción de foco recargable 40W con hasta 6 horas de duración de batería y recarga por USB',
         ariaLabel: 'Explorar productos Arkicons',
         ctaHint: 'Explorar productos Arkicons',
@@ -401,17 +405,20 @@ const CatalogHeroBannerCarousel = ({ onScrollToCatalog }) => {
                 {heroBannerSlides.map((slide, idx) => {
                     const isActive = idx === activeIndex;
                     const media = (
-                        <picture className="catalog-banner-picture">
-                            <source media="(max-width: 640px)" srcSet={slide.mobileImage} />
-                            <img
-                                src={slide.desktopImage}
-                                alt={slide.alt}
-                                width={slide.imageWidth}
-                                height={slide.imageHeight}
-                                className="catalog-banner-img-contain"
-                                fetchPriority={idx === 0 ? 'high' : 'auto'}
-                            />
-                        </picture>
+                        <>
+                            <picture className="catalog-banner-picture">
+                                <source media="(max-width: 640px)" srcSet={slide.mobileImage} />
+                                <img
+                                    src={slide.desktopImage}
+                                    alt={slide.alt}
+                                    width={slide.imageWidth}
+                                    height={slide.imageHeight}
+                                    className="catalog-banner-img-contain"
+                                    fetchPriority={idx === 0 ? 'high' : 'auto'}
+                                />
+                            </picture>
+                            <span className="catalog-banner-mobile-title" aria-hidden="true">{slide.mobileTitle}</span>
+                        </>
                     );
 
                     const overlay = slide.type === 'promo-scroll' ? (
