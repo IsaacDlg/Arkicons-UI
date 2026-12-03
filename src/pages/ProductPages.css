@@ -106,7 +106,7 @@
 }
 
 @media (max-width: 640px) {
-    .catalog-banner-carousel { height: auto; aspect-ratio: 928 / 1152; }
+    .catalog-banner-carousel { height: auto; aspect-ratio: 928 / 1152; margin-top: 64px; }
     .catalog-search-wrap { margin: 8px auto 10px; padding: 0 12px; }
     .catalog-search-row { gap: 8px; }
     .catalog-search-logo { flex-basis: 34px; width: 34px; height: 34px; }
