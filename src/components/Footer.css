@@ -47,8 +47,10 @@
     letter-spacing: 1px;
 }
 
+.footer-logo .brand-text small { margin-top: -5px; }
+
 .footer-desc {
-    color: #b0b0b0;
+    color: #c5c5c5;
     margin-bottom: 25px;
     line-height: 1.6;
     font-size: 0.95rem;
@@ -76,6 +78,14 @@
     transform: translateY(-3px);
 }
 
+.social-links a:focus-visible,
+.site-footer-links a:focus-visible,
+.contact-list a:focus-visible {
+    outline: 2px solid #f2a35d;
+    outline-offset: 3px;
+    border-radius: 4px;
+}
+
 /* Links Lists */
 .site-footer-links,
 .contact-list {
@@ -89,7 +99,7 @@
 }
 
 .site-footer-links a {
-    color: #b0b0b0;
+    color: #c5c5c5;
     text-decoration: none;
     transition: color 0.2s ease;
     display: inline-block;
@@ -105,13 +115,42 @@
     display: flex;
     align-items: flex-start;
     gap: 12px;
-    margin-bottom: 15px;
-    color: #b0b0b0;
+    margin-bottom: 16px;
+    color: #d4d4d4;
+    line-height: 1.5;
 }
 
 .contact-list li i {
     color: var(--primary);
-    margin-top: 5px;
+    margin-top: 4px;
+    width: 18px;
+    text-align: center;
+    flex-shrink: 0;
+}
+
+.contact-list li > div {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.contact-type {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #f2a35d;
+}
+
+.contact-list a {
+    color: #ffffff;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.contact-list a:hover {
+    color: var(--primary);
+    text-decoration: underline;
 }
 
 /* Footer Bottom */
@@ -119,7 +158,7 @@
     border-top: 1px solid rgba(255, 255, 255, 0.1);
     padding-top: 25px;
     text-align: center;
-    color: #888;
+    color: #a8a8a8;
     font-size: 0.9rem;
 }
 

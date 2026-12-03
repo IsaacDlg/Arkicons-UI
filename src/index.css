@@ -1,21 +1,14 @@
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Roboto:wght@300;400;500;700&display=swap');
-@import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css');
-
 :root {
-    /* Reference Palette: https://revestimientosdecohogar.cl/ */
-    --primary: #FCA311;
-    /* Vibrant Orange */
-    --primary-dark: #E85D04;
-    /* Darker Orange for hover */
-    --accent: #14213D;
-    /* Dark Blue/Grey (Nav/Footer) */
+    --primary: #F26A21;
+    --primary-dark: #D95414;
+    --accent: #000000;
     --bg-light: #FFFFFF;
     /* Pure White Background */
-    --bg-grey: #F8F9FA;
-    /* Light Grey for sections */
+    --bg-grey: #E6E6E6;
+    /* Corporate light gray */
     --text-dark: #333333;
     /* Dark Grey Text */
-    --text-light: #6C757D;
+    --text-light: #5A6268;
     /* Light Grey Text */
     --white: #FFFFFF;
     --black: #000000;
@@ -31,6 +24,37 @@
 
     --radius: 4px;
     /* Squarer radius for cleaner look */
+}
+
+:focus-visible {
+    outline: 3px solid #9b7140;
+    outline-offset: 3px;
+}
+
+.skip-link {
+    position: fixed;
+    z-index: 11000;
+    top: 8px;
+    left: 8px;
+    padding: 10px 14px;
+    transform: translateY(-160%);
+    background: #000000;
+    color: #fff;
+    font-weight: 700;
+}
+
+.skip-link:focus { transform: translateY(0); }
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
 }
 
 * {
@@ -50,25 +74,6 @@ body {
     line-height: 1.6;
     overflow-x: hidden;
     position: relative;
-}
-
-body::before {
-    content: '';
-    position: fixed;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 60vw;
-    height: 60vh;
-    background-image: url('/images/logo-v2.jpg');
-    background-repeat: no-repeat;
-    background-position: center;
-    background-size: contain;
-    opacity: 0.05;
-    z-index: -1;
-    pointer-events: none;
-    filter: grayscale(100%);
-    mix-blend-mode: multiply;
 }
 
 h4,
@@ -104,7 +109,7 @@ ul {
 /* Buttons - Soft Modern Style */
 .btn-primary {
     background-color: var(--primary);
-    color: var(--white);
+    color: #000000;
     padding: 12px 30px;
     border-radius: var(--radius);
     font-weight: 700;
@@ -114,7 +119,7 @@ ul {
     border: none;
     display: inline-block;
     cursor: pointer;
-    box-shadow: 0 4px 10px rgba(252, 163, 17, 0.3);
+    box-shadow: 0 4px 10px rgba(242, 106, 33, 0.3);
 }
 
 .btn-primary:hover {
@@ -321,7 +326,7 @@ ul {
 /* Page Header */
 /* Page Header */
 .page-header {
-    background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('/images/project-3.jpg');
+    background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('/images/proyectos/cubierta-residencial-terracota.jpg');
     background-size: cover;
     background-position: center;
     background-attachment: fixed;
@@ -561,6 +566,14 @@ ul {
 .form-group textarea:focus {
     outline: none;
     border-color: var(--primary);
+}
+
+.contact-email-status {
+    margin-top: 14px;
+    padding: 12px;
+    background: #eff4ec;
+    color: #3f6542;
+    font-size: .85rem;
 }
 
 .full-width {

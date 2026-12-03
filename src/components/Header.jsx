@@ -1,7 +1,12 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import './Header.css';
-import MegaMenu from './MegaMenu';
+
+const socialLinks = [
+    { name: 'Facebook', href: 'https://www.facebook.com/share/1BbufgS9nH/', icon: 'fab fa-facebook-f', label: 'Arkicons en Facebook' },
+    { name: 'Instagram', href: 'https://www.instagram.com/arkicons.ec?igsh=czc0amdqcTc0MnB2', icon: 'fab fa-instagram', label: 'Arkicons en Instagram' },
+    { name: 'TikTok', href: 'https://www.tiktok.com/@arkicons.ec?_r=1&_t=ZM-927Eou6akqe', icon: 'fab fa-tiktok', label: 'Arkicons en TikTok' },
+];
 
 const Header = () => {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -13,69 +18,166 @@ const Header = () => {
         setIsMenuOpen(false);
     }, [location]);
 
+    // Lock body scroll when mobile menu is open
+    useEffect(() => {
+        document.body.style.overflow = isMenuOpen ? 'hidden' : '';
+        return () => { document.body.style.overflow = ''; };
+    }, [isMenuOpen]);
+
+    useEffect(() => {
+        if (!isMenuOpen) return undefined;
+        const closeOnEscape = (event) => {
+            if (event.key === 'Escape') {
+                setIsMenuOpen(false);
+                document.querySelector('.mobile-toggle')?.focus();
+            }
+        };
+        window.addEventListener('keydown', closeOnEscape);
+        return () => window.removeEventListener('keydown', closeOnEscape);
+    }, [isMenuOpen]);
+
     // Handle Scroll Effect
     useEffect(() => {
         const handleScroll = () => {
-            if (window.scrollY > 50) {
-                setIsScrolled(true);
-            } else {
-                setIsScrolled(false);
-            }
+            setIsScrolled(window.scrollY > 20);
         };
 
-        window.addEventListener('scroll', handleScroll);
+        window.addEventListener('scroll', handleScroll, { passive: true });
         return () => window.removeEventListener('scroll', handleScroll);
     }, []);
 
-    const toggleMenu = () => {
-        setIsMenuOpen(!isMenuOpen);
+    const toggleMenu = () => setIsMenuOpen((open) => !open);
+
+    const isActive = (path) => {
+        if (path === '/') return location.pathname === '/';
+        if (path === '/nosotros' && location.hash === '#contacto') return false;
+        return location.pathname.startsWith(path);
     };
 
     return (
         <header className={`site-header ${isScrolled ? 'scrolled' : ''}`}>
-            {/* Top Bar - Contact Info */}
-            <div className="top-bar">
-                <div className="container top-bar-content">
-
-                    <div className="social-items">
-                        <a href="https://www.facebook.com/share/1BbufgS9nH/" target="_blank" rel="noopener noreferrer"><i className="fab fa-facebook-f"></i></a>
-                        <a href="https://www.instagram.com/arkicons.ec?igsh=czc0amdqcTc0MnB2" target="_blank" rel="noopener noreferrer"><i className="fab fa-instagram"></i></a>
-                        <a href="https://www.tiktok.com/@arkicons.ec?_r=1&_t=ZM-927Eou6akqe" target="_blank" rel="noopener noreferrer"><i className="fab fa-tiktok"></i></a>
-                    </div>
-                </div>
-            </div>
-
-            {/* Main Navigation */}
             <div className="main-nav">
                 <div className="container nav-content">
                     {/* Logo */}
-                    <Link to="/" className="brand-logo">
-                        <img src="/images/logos/logo_pestana.png" alt="Arkicons" className="brand-icon" />
+                    <Link to="/" className="brand-logo" aria-label="Arkicons - Inicio">
+                        <img src="/images/logos/arkicons/logo_pestana.png" alt="Arkicons" className="brand-icon" />
                         <span className="brand-text">ARKICONS</span>
                     </Link>
 
-                    {/* Mobile Toggle */}
-                    <button className="mobile-toggle" onClick={toggleMenu} aria-label="Toggle Menu">
-                        <i className={`fas ${isMenuOpen ? 'fa-times' : 'fa-bars'}`}></i>
-                    </button>
+                    {/* Desktop Navigation & Mobile Drawer */}
+                    <nav id="main-navigation" aria-label="Navegación principal" className={`nav-links-container ${isMenuOpen ? 'active' : ''}`}>
+                        {/* Mobile Drawer Header */}
+                        <div className="mobile-drawer-header">
+                            <span className="mobile-drawer-title">Menú de navegación</span>
+                            <button
+                                type="button"
+                                className="mobile-drawer-close"
+                                onClick={() => setIsMenuOpen(false)}
+                                aria-label="Cerrar menú de navegación"
+                            >
+                                <i className="fas fa-times" aria-hidden="true" />
+                            </button>
+                        </div>
 
-                    {/* Nav Links */}
-                    <nav className={`nav-links-container ${isMenuOpen ? 'active' : ''}`}>
-                        <ul className="nav-list">
-
-                            <li><Link to="/about" className={location.pathname === '/about' ? 'active' : ''}>Nosotros</Link></li>
-                            <li className="nav-item-products" style={{ position: 'relative' }}>
-                                <Link to="/products" className={location.pathname === '/products' ? 'active' : ''}>
-                                    Productos <i className="fas fa-chevron-down" style={{ fontSize: '0.7em', marginLeft: '5px' }}></i>
+                        <ul className="nav-list" role="list">
+                            <li>
+                                <Link
+                                    to="/"
+                                    aria-current={isActive('/') ? 'page' : undefined}
+                                    className={isActive('/') ? 'active' : ''}
+                                >
+                                    <span>Inicio</span>
                                 </Link>
-                                <MegaMenu />
                             </li>
-                            <li><Link to="/contact" className={location.pathname === '/contact' ? 'active' : ''}>Contacto</Link></li>
+                            <li>
+                                <Link
+                                    to="/productos"
+                                    aria-current={isActive('/productos') ? 'page' : undefined}
+                                    className={isActive('/productos') ? 'active' : ''}
+                                >
+                                    <span>Productos</span>
+                                </Link>
+                            </li>
+                            <li>
+                                <Link
+                                    to="/nosotros"
+                                    aria-current={isActive('/nosotros') ? 'page' : undefined}
+                                    className={isActive('/nosotros') ? 'active' : ''}
+                                >
+                                    <span>Nosotros</span>
+                                </Link>
+                            </li>
+                            <li>
+                                <Link
+                                    to="/nosotros#contacto"
+                                    aria-current={location.pathname === '/nosotros' && location.hash === '#contacto' ? 'page' : undefined}
+                                    className={location.pathname === '/nosotros' && location.hash === '#contacto' ? 'active' : ''}
+                                >
+                                    <span>Contacto</span>
+                                </Link>
+                            </li>
                         </ul>
-                        <div className="nav-cta">
-                            <Link to="/contact" className="btn-primary">Cotizar</Link>
+
+                        {/* Mobile Drawer Action & Single Social Group */}
+                        <div className="mobile-drawer-actions">
+                            <Link
+                                to="/contacto"
+                                className="mobile-drawer-quote-btn"
+                            >
+                                <i className="fas fa-file-invoice" aria-hidden="true" />
+                                <span>Cotizar ahora</span>
+                            </Link>
+                            <div className="mobile-drawer-social">
+                                <span className="mobile-drawer-social-label">Síguenos en redes</span>
+                                <div className="header-social-items" aria-label="Redes sociales de Arkicons">
+                                    {socialLinks.map((item) => (
+                                        <a
+                                            key={item.name}
+                                            href={item.href}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            aria-label={item.label}
+                                            title={item.name}
+                                        >
+                                            <i className={item.icon} aria-hidden="true" />
+                                        </a>
+                                    ))}
+                                </div>
+                            </div>
                         </div>
                     </nav>
+
+                    {/* Desktop Primary CTA */}
+                    <div className="desktop-nav-actions">
+                        <Link
+                            to="/contacto"
+                            className="primary-header-cta"
+                        >
+                            <span>Cotizar ahora</span>
+                            <i className="fas fa-arrow-right" aria-hidden="true" />
+                        </Link>
+                    </div>
+
+                    {/* Mobile Header Bar: Quick CTA + Hamburger Toggle */}
+                    <div className="mobile-header-bar">
+                        <Link
+                            to="/contacto"
+                            className="mobile-header-quote-btn"
+                            aria-label="Cotizar ahora en la página de contacto"
+                        >
+                            <span>Cotizar</span>
+                        </Link>
+                        <button
+                            type="button"
+                            className="mobile-toggle"
+                            onClick={toggleMenu}
+                            aria-label={isMenuOpen ? 'Cerrar menú' : 'Abrir menú de navegación'}
+                            aria-expanded={isMenuOpen}
+                            aria-controls="main-navigation"
+                        >
+                            <i className={`fas ${isMenuOpen ? 'fa-times' : 'fa-bars'}`} aria-hidden="true" />
+                        </button>
+                    </div>
                 </div>
             </div>
         </header>

@@ -1,0 +1,282 @@
+/* BeforeAfterSlider.css */
+
+.ba-section {
+    padding: 75px max(6vw, calc((100vw - 1240px) / 2)) 85px;
+    background: #f4f1ea;
+    border-top: 1px solid #e5e1d7;
+    border-bottom: 1px solid #e5e1d7;
+}
+
+.ba-header {
+    text-align: center;
+    max-width: 780px;
+    margin: 0 auto 45px;
+}
+
+.ba-kicker {
+    display: inline-block;
+    color: #8f653d;
+    font-family: var(--font-heading);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+}
+
+.ba-header h2 {
+    color: #242823;
+    font-family: var(--font-heading);
+    font-size: clamp(2rem, 3.8vw, 3.2rem);
+    font-weight: 700;
+    letter-spacing: -0.05em;
+    line-height: 1.1;
+    margin: 0 0 14px;
+    text-wrap: balance;
+}
+
+.ba-subtitle {
+    color: #63665e;
+    font-size: 0.92rem;
+    line-height: 1.65;
+    margin: 0 auto;
+}
+
+/* Grid de 3 comparativas */
+.ba-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.ba-card {
+    display: flex;
+    flex-direction: column;
+    background: #ffffff;
+    border: 1px solid #ded9cd;
+    border-radius: 4px;
+    overflow: hidden;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.05);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.ba-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.1);
+}
+
+/* Contenedor interactivo */
+.ba-container {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1.15;
+    overflow: hidden;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: pan-y;
+    cursor: ew-resize;
+    background: #232724;
+}
+
+.ba-image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+}
+
+.ba-before-wrapper {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+/* Badges de Antes y Después */
+.ba-badge {
+    position: absolute;
+    top: 14px;
+    z-index: 2;
+    padding: 5px 10px;
+    background: rgba(23, 26, 23, 0.85);
+    color: #ffffff;
+    font-family: var(--font-heading);
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    border-radius: 2px;
+    backdrop-filter: blur(4px);
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+}
+
+.ba-badge-before {
+    left: 14px;
+}
+
+.ba-badge-after {
+    right: 14px;
+}
+
+/* Línea divisoria y manija */
+.ba-divider {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: #ffffff;
+    transform: translateX(-50%);
+    z-index: 3;
+    pointer-events: none;
+    box-shadow: 0 0 12px rgba(0, 0, 0, 0.45);
+}
+
+.ba-divider:focus-visible {
+    outline: 3px solid #f26a21;
+    outline-offset: 4px;
+}
+
+.ba-handle {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: #ffffff;
+    border: 2px solid #242823;
+    color: #242823;
+    display: grid;
+    place-items: center;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.35);
+    transition: transform 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+
+.ba-container:active .ba-handle,
+.ba-container:hover .ba-handle {
+    transform: translate(-50%, -50%) scale(1.08);
+    background: #f26a21;
+    color: #ffffff;
+    border-color: #f26a21;
+}
+
+.ba-handle svg {
+    display: block;
+}
+
+/* Meta información de cada comparativa */
+.ba-meta {
+    padding: 18px 20px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1;
+}
+
+.ba-meta h3 {
+    margin: 0;
+    color: #242823;
+    font-family: var(--font-heading);
+    font-size: 1.02rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+.ba-meta p {
+    margin: 0;
+    color: #63675e;
+    font-size: 0.78rem;
+    line-height: 1.55;
+}
+
+/* Barra inferior CTA */
+.ba-cta-strip {
+    margin-top: 45px;
+    padding: 24px 30px;
+    background: #242823;
+    color: #ffffff;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.ba-cta-strip p {
+    margin: 0;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: #ebeae4;
+}
+
+.ba-cta-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 22px;
+    background: #f26a21;
+    color: #1a1c18;
+    font-family: var(--font-heading);
+    font-size: 0.74rem;
+    font-weight: 700;
+    text-decoration: none;
+    border-radius: 3px;
+    flex-shrink: 0;
+    transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ba-cta-button:hover {
+    background: #ff8b48;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 14px rgba(242, 106, 33, 0.4);
+}
+
+.ba-cta-button:focus-visible {
+    outline: 3px solid #ffffff;
+    outline-offset: 3px;
+}
+
+/* Responsividad */
+@media (max-width: 960px) {
+    .ba-grid {
+        grid-template-columns: 1fr;
+        max-width: 580px;
+        margin: 0 auto;
+    }
+
+    .ba-cta-strip {
+        flex-direction: column;
+        text-align: center;
+        gap: 16px;
+    }
+
+    .ba-cta-button {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 600px) {
+    .ba-section {
+        padding: 55px 20px 65px;
+    }
+
+    .ba-container {
+        aspect-ratio: 1.1;
+    }
+
+    .ba-handle {
+        width: 38px;
+        height: 38px;
+    }
+
+    .ba-handle svg {
+        width: 15px;
+        height: 15px;
+    }
+}

@@ -1,0 +1,224 @@
+.store-before-after {
+    padding: 88px max(6vw, calc((100vw - 1320px) / 2)) 96px;
+    background: #ffffff;
+}
+
+.store-before-after-inner {
+    width: 100%;
+}
+
+.store-before-after-header {
+    text-align: center;
+    max-width: 680px;
+    margin: 0 auto 44px;
+}
+
+.store-before-after-header .store-kicker {
+    color: #7c4f26;
+    justify-content: center;
+}
+
+.store-before-after-header h2 {
+    margin: 10px 0 0;
+    color: var(--store-ink, #242823);
+    font-family: var(--font-heading);
+    font-size: clamp(2rem, 3.6vw, 3.1rem);
+    font-weight: 700;
+    letter-spacing: -0.045em;
+    line-height: 1.08;
+    text-wrap: balance;
+}
+
+.store-before-after-hint {
+    margin: 12px auto 0;
+    color: var(--store-muted, #686b63);
+    font-size: 0.92rem;
+    line-height: 1.6;
+}
+
+.before-after-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(18px, 2vw, 28px);
+}
+
+.before-after-card {
+    margin: 0;
+}
+
+.before-after-frame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    border-radius: 8px;
+    background: #1f231f;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.08);
+    border: 1px solid rgba(36, 40, 35, 0.1);
+    cursor: ew-resize;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: pan-y;
+}
+
+.before-after-layer {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.before-after-layer-before {
+    z-index: 1;
+}
+
+.before-after-img {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    pointer-events: none;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+.before-after-frame.is-contain .before-after-img {
+    object-fit: contain;
+}
+
+.before-after-img-backdrop {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    filter: blur(18px) brightness(0.86);
+    transform: scale(1.12);
+    pointer-events: none;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+.before-after-badge {
+    position: absolute;
+    bottom: 12px;
+    z-index: 2;
+    padding: 4px 10px;
+    border-radius: 4px;
+    background: rgba(18, 22, 19, 0.78);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+    font-family: var(--font-heading);
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    pointer-events: none;
+}
+
+.before-after-badge-before {
+    left: 12px;
+}
+
+.before-after-badge-after {
+    right: 12px;
+}
+
+.before-after-divider {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    z-index: 3;
+    width: 2px;
+    background: #ffffff;
+    transform: translateX(-50%);
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.45);
+    pointer-events: none;
+}
+
+.before-after-handle {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 2px solid #ffffff;
+    background: rgba(20, 24, 21, 0.68);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+    pointer-events: auto;
+    cursor: ew-resize;
+    transition: background-color 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+}
+
+.before-after-handle i {
+    font-size: 0.78rem;
+}
+
+.before-after-frame:hover .before-after-handle,
+.before-after-frame.is-dragging .before-after-handle {
+    background: var(--store-orange, #f26a21);
+    border-color: #ffffff;
+    transform: translate(-50%, -50%) scale(1.06);
+}
+
+.before-after-handle:focus-visible {
+    outline: 3px solid var(--store-orange, #f26a21);
+    outline-offset: 4px;
+    background: var(--store-orange, #f26a21);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .before-after-handle {
+        transition: none;
+    }
+}
+
+@media (max-width: 1024px) {
+    .before-after-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .before-after-card:last-child {
+        grid-column: 1 / -1;
+        max-width: 560px;
+        width: 100%;
+        justify-self: center;
+    }
+}
+
+@media (max-width: 720px) {
+    .store-before-after {
+        padding: 64px 20px 72px;
+    }
+
+    .store-before-after-header {
+        margin-bottom: 30px;
+    }
+
+    .before-after-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .before-after-card:last-child {
+        grid-column: auto;
+        max-width: none;
+    }
+}

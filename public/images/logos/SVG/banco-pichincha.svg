@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 160" role="img" aria-labelledby="title">
+  <title id="title">Banco Pichincha</title>
+  <path fill="#FFD500" d="M8 12h116v116H52A44 44 0 0 1 8 84z"/>
+  <path fill="#10245B" d="M67 31h39v39H87V51H67z"/>
+  <g fill="#10245B" font-family="Arial, Helvetica, sans-serif" font-size="58" font-weight="700" letter-spacing="1">
+    <text x="156" y="68">BANCO</text>
+    <text x="156" y="134">PICHINCHA</text>
+  </g>
+</svg>

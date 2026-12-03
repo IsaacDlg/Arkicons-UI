@@ -1,0 +1,500 @@
+/* ── WPC Shop-style catalog ── */
+
+.wpc-shop-section {
+    padding: 65px max(6vw, calc((100vw - 1240px) / 2)) 80px;
+    background: #fbfaf7;
+    border-top: 1px solid #e7e3d9;
+}
+
+.wpc-shop-section-compact {
+    padding: 28px 0 36px;
+    border-top: 1px solid #e7e3d9;
+    background: transparent;
+}
+
+.wpc-shop-section-compact .wpc-shop-header {
+    max-width: none;
+    margin: 0 0 20px;
+    text-align: left;
+}
+
+.wpc-shop-section-compact .wpc-shop-header h2 {
+    margin: 4px 0 6px;
+    font-size: clamp(1.5rem, 2.4vw, 2rem);
+}
+
+.wpc-shop-section-compact .wpc-shop-header p {
+    max-width: 620px;
+    font-size: .76rem;
+}
+
+.wpc-shop-header {
+    max-width: 620px;
+    margin: 0 auto 36px;
+    text-align: center;
+}
+
+.wpc-shop-header h2 {
+    color: #242823;
+    font-family: var(--font-heading);
+    font-size: clamp(1.9rem, 3.4vw, 2.8rem);
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 1.1;
+    margin: 10px 0 12px;
+}
+
+.wpc-shop-header p {
+    color: #6b6e66;
+    font-size: 0.85rem;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* ── Grid de productos ── */
+.wpc-shop-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+}
+
+@media (max-width: 1024px) {
+    .wpc-shop-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 560px) {
+    .wpc-shop-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.tejas-shop-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.tumbado-shop-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+
+@media (max-width: 1200px) {
+    .tejas-shop-grid, .tumbado-shop-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+.tejas-shop-img-wrap {
+    aspect-ratio: 1;
+}
+
+.wpc-shop-section:not(.wpc-shop-section-compact) .wpc-shop-grid,
+.wpc-shop-section:not(.wpc-shop-section-compact) .tejas-shop-grid,
+.wpc-shop-section:not(.wpc-shop-section-compact) .tumbado-shop-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(20px, 2.2vw, 30px);
+}
+
+/* Preserva el formato aprobado del catálogo principal /productos. */
+.wpc-shop-section-compact .wpc-shop-grid,
+.wpc-shop-section-compact .tejas-shop-grid,
+.wpc-shop-section-compact .tumbado-shop-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(20px, 2.2vw, 30px);
+}
+
+/* Tarjetas de tejas ligeramente más compactas en el catálogo principal. */
+.wpc-shop-section-compact .tejas-shop-grid {
+    max-width: 1380px;
+    margin-inline: auto;
+}
+
+@media (max-width: 968px) {
+    .tejas-shop-grid, .tumbado-shop-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 560px) {
+    .tejas-shop-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ── Tarjeta ── */
+.wpc-shop-card {
+    background: #fff;
+    border: 1px solid #e8e5de;
+    overflow: hidden;
+    transition: box-shadow 0.25s ease, transform 0.25s ease, border-color 0.2s ease;
+}
+
+.wpc-shop-card-interactive {
+    cursor: pointer;
+}
+
+.wpc-shop-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.08);
+    border-color: #d6cfc2;
+}
+
+.wpc-shop-card-interactive:focus-visible {
+    outline: 3px solid #f26a21;
+    outline-offset: 3px;
+}
+
+/* ── Imagen ── */
+.wpc-shop-img-wrap {
+    position: relative;
+    aspect-ratio: 3 / 4;
+    background: #f1efe8;
+    overflow: hidden;
+}
+
+.wpc-shop-img-wrap > img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Slide transition animations for card images */
+@media (prefers-reduced-motion: no-preference) {
+    .wpc-shop-slide-left {
+        animation: wpcSlideLeft 0.3s cubic-bezier(0.25, 1, 0.5, 1) both;
+    }
+    .wpc-shop-slide-right {
+        animation: wpcSlideRight 0.3s cubic-bezier(0.25, 1, 0.5, 1) both;
+    }
+}
+
+@keyframes wpcSlideLeft {
+    from { opacity: 0.4; transform: translateX(30px); }
+    to   { opacity: 1;   transform: translateX(0); }
+}
+
+@keyframes wpcSlideRight {
+    from { opacity: 0.4; transform: translateX(-30px); }
+    to   { opacity: 1;   transform: translateX(0); }
+}
+
+.wpc-shop-img-wrap > img.wpc-shop-img-sample {
+    object-fit: contain;
+    padding: 20px;
+    background: #faf9f5;
+}
+
+/* Flechas */
+.wpc-shop-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    background: rgba(24, 28, 25, 0.74);
+    color: #fff;
+    font-size: 0.7rem;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    opacity: 0;
+    transition: opacity 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+    z-index: 2;
+    backdrop-filter: blur(4px);
+}
+
+.wpc-shop-card:hover .wpc-shop-arrow,
+.wpc-shop-card:focus-within .wpc-shop-arrow {
+    opacity: 1;
+}
+
+@media (hover: none) {
+    .wpc-shop-arrow {
+        opacity: 1;
+    }
+}
+
+.wpc-shop-arrow:hover {
+    background: #f26a21;
+    border-color: #f26a21;
+    color: #1a1a1a;
+}
+
+.wpc-shop-arrow:focus-visible {
+    opacity: 1;
+    outline: 3px solid #f26a21;
+    outline-offset: 2px;
+}
+
+.wpc-shop-arrow-l { left: 8px; }
+.wpc-shop-arrow-r { right: 8px; }
+
+
+
+/* Dots */
+.wpc-shop-dots {
+    position: absolute;
+    bottom: 8px;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: center;
+    gap: 5px;
+    z-index: 1;
+}
+
+.wpc-shop-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    border: 0;
+    padding: 0;
+    background: rgba(255, 255, 255, 0.55);
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.wpc-shop-dot.on {
+    background: #f26a21;
+    transform: scale(1.25);
+}
+
+/* ── Body ── */
+.wpc-shop-body {
+    padding: 14px 15px 16px;
+}
+
+.wpc-shop-name-row {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 4px;
+}
+
+.wpc-shop-swatch {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(0, 0, 0, 0.12);
+    flex-shrink: 0;
+}
+
+.wpc-shop-name-row h3 {
+    margin: 0;
+    color: #2c312c;
+    font-family: var(--font-heading);
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+.wpc-shop-body > p {
+    margin: 0 0 12px;
+    color: #7d807a;
+    font-size: 0.7rem;
+}
+
+.wpc-shop-cta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    width: 100%;
+    padding: 10px;
+    background: #f26a21;
+    color: #1a1c18;
+    font-family: var(--font-heading);
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-decoration: none;
+    border-radius: 3px;
+    transition: background 0.2s ease;
+}
+
+.wpc-shop-cta:hover {
+    background: #ff8b48;
+}
+
+/* Las páginas de categoría tienen una presentación más amplia; el catálogo
+   compacto de /productos conserva su tamaño y su ritmo anteriores. */
+.wpc-shop-section:not(.wpc-shop-section-compact) .wpc-shop-card {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    border: 1px solid #e3dfd6;
+    border-radius: 9px;
+    box-shadow: 0 8px 22px rgba(36, 40, 35, .055);
+}
+
+.wpc-shop-section-compact .wpc-shop-card {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    border: 1px solid #e3dfd6;
+    border-radius: 9px;
+    box-shadow: 0 8px 22px rgba(36, 40, 35, .055);
+}
+
+.wpc-shop-section-compact .wpc-shop-card:hover {
+    transform: translateY(-5px);
+    border-color: #f26a21;
+    box-shadow: 0 16px 34px rgba(36, 40, 35, .14);
+}
+
+.wpc-shop-section:not(.wpc-shop-section-compact) .wpc-shop-card:hover {
+    transform: translateY(-5px);
+    border-color: #f26a21;
+    box-shadow: 0 16px 34px rgba(36, 40, 35, .14);
+}
+
+.wpc-shop-section:not(.wpc-shop-section-compact) .wpc-shop-img-wrap > img {
+    transition: transform .45s ease;
+}
+
+.wpc-shop-section-compact .wpc-shop-img-wrap > img {
+    transition: transform .45s ease;
+}
+
+.wpc-shop-section:not(.wpc-shop-section-compact) .wpc-shop-card:hover .wpc-shop-img-wrap > img {
+    transform: scale(1.035);
+}
+
+.wpc-shop-section-compact .wpc-shop-card:hover .wpc-shop-img-wrap > img {
+    transform: scale(1.035);
+}
+
+.wpc-shop-section:not(.wpc-shop-section-compact) .wpc-shop-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: 19px 20px 20px;
+}
+
+.wpc-shop-section-compact .wpc-shop-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: 19px 20px 20px;
+}
+
+.wpc-shop-section:not(.wpc-shop-section-compact) .wpc-shop-name-row {
+    gap: 11px;
+    margin-bottom: 7px;
+}
+
+.wpc-shop-section-compact .wpc-shop-name-row {
+    gap: 11px;
+    margin-bottom: 7px;
+}
+
+.wpc-shop-section:not(.wpc-shop-section-compact) .wpc-shop-swatch {
+    width: 19px;
+    height: 19px;
+}
+
+.wpc-shop-section-compact .wpc-shop-swatch {
+    width: 19px;
+    height: 19px;
+}
+
+.wpc-shop-section:not(.wpc-shop-section-compact) .wpc-shop-name-row h3 {
+    font-size: 1.08rem;
+}
+
+.wpc-shop-section-compact .wpc-shop-name-row h3 {
+    font-size: 1.08rem;
+}
+
+.wpc-shop-section:not(.wpc-shop-section-compact) .wpc-shop-body > p {
+    margin-bottom: 18px;
+    font-size: .78rem;
+    line-height: 1.5;
+}
+
+.wpc-shop-section-compact .wpc-shop-body > p {
+    margin-bottom: 18px;
+    font-size: .78rem;
+    line-height: 1.5;
+}
+
+.wpc-shop-section:not(.wpc-shop-section-compact) .wpc-shop-cta {
+    min-height: 46px;
+    margin-top: auto;
+    padding: 12px;
+    font-size: .78rem;
+}
+
+.wpc-shop-section-compact .wpc-shop-cta {
+    min-height: 46px;
+    margin-top: auto;
+    padding: 12px;
+    font-size: .78rem;
+}
+
+.wpc-shop-section:not(.wpc-shop-section-compact) .wpc-shop-header h2 {
+    position: relative;
+    display: inline-block;
+    padding-bottom: 10px;
+}
+
+.wpc-shop-section:not(.wpc-shop-section-compact) .wpc-shop-header h2::after {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 3px;
+    background: #f26a21;
+    content: "";
+}
+
+@media (max-width: 1024px) {
+    .wpc-shop-section:not(.wpc-shop-section-compact) .wpc-shop-grid,
+    .wpc-shop-section:not(.wpc-shop-section-compact) .tejas-shop-grid,
+    .wpc-shop-section:not(.wpc-shop-section-compact) .tumbado-shop-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .wpc-shop-section-compact .wpc-shop-grid,
+    .wpc-shop-section-compact .tejas-shop-grid,
+    .wpc-shop-section-compact .tumbado-shop-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* ── Responsive ── */
+@media (max-width: 560px) {
+    .wpc-shop-section {
+        padding: 50px 20px 60px;
+    }
+
+    .wpc-shop-section-compact { padding: 24px 0 28px; }
+
+    .wpc-shop-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+
+    .tejas-shop-grid, .tumbado-shop-grid { grid-template-columns: 1fr; }
+
+    .wpc-shop-section:not(.wpc-shop-section-compact) .wpc-shop-grid,
+    .wpc-shop-section:not(.wpc-shop-section-compact) .tejas-shop-grid,
+    .wpc-shop-section:not(.wpc-shop-section-compact) .tumbado-shop-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .wpc-shop-section-compact .wpc-shop-grid,
+    .wpc-shop-section-compact .tejas-shop-grid,
+    .wpc-shop-section-compact .tumbado-shop-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .wpc-shop-section:not(.wpc-shop-section-compact) .wpc-shop-body { padding: 14px 14px 15px; }
+    .wpc-shop-section:not(.wpc-shop-section-compact) .wpc-shop-name-row h3 { font-size: .95rem; }
+    .wpc-shop-section:not(.wpc-shop-section-compact) .wpc-shop-body > p { font-size: .72rem; }
+    .wpc-shop-section:not(.wpc-shop-section-compact) .wpc-shop-cta { font-size: .72rem; padding: 10px; }
+    .wpc-shop-section-compact .wpc-shop-body { padding: 14px 14px 15px; }
+    .wpc-shop-section-compact .wpc-shop-name-row h3 { font-size: .95rem; }
+    .wpc-shop-section-compact .wpc-shop-body > p { font-size: .72rem; }
+    .wpc-shop-section-compact .wpc-shop-cta { font-size: .72rem; padding: 10px; }
+
+    /* Las fotos de los acabados WPC dejan de ocupar casi toda la pantalla en móvil. */
+    .wpc-shop-section-wpc .wpc-shop-img-wrap {
+        aspect-ratio: 4 / 3;
+    }
+}

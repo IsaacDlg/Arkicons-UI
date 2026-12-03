@@ -25,8 +25,8 @@ const Loader = () => {
         <div id="page-loader" className={`page-loader ${!loading ? 'hidden' : ''}`} aria-label="Cargando...">
             <div className="loader-wrap" aria-hidden="true">
                 <img
-                    src="/images/logos/logo_pestana.png"
-                    alt="Arkicons Logo"
+                    src="/images/logos/arkicons/logo_pestana.png"
+                    alt="Logotipo de Arkicons"
                     className="loader-logo"
                 />
             </div>
